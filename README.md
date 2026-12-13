@@ -18,7 +18,9 @@ The SDK works with Android Views, from Java and Kotlin.
 - `minSdk` 23 or later and `compileSdk` 36 or later;
 - for a Kotlin app, Kotlin 2.0 or later; a Java app has no Kotlin requirements;
 - Android System WebView on the device. If it is missing or is being updated at that moment, the
-  block stays empty and the app keeps working.
+  block stays empty and the app keeps working;
+- Android 7.1.1 or later on the device for the block to show. On earlier versions the block stays
+  empty and the app works as usual.
 
 ## Install with Gradle
 
@@ -319,6 +321,9 @@ that follows the IAB TCF standard writes them there. The SDK does not show a con
 own: your CMP shows it.
 
 - **Call your CMP at app start**, before the block appears on screen.
+- **If your CMP is Google UMP**, the `com.google.android.gms.ads.APPLICATION_ID` in your manifest
+  must be your own AdMob app ID: UMP looks up your consent form by it. With an app ID that is not
+  your own — for example, one supplied by another SDK — UMP finds no form and shows nothing.
 - **If consent arrives later**, the SDK picks it up on its own and the block starts — there is no
   need to restart the screen.
 - While the GDPR applies and there is no consent string, the block is empty and does not request
