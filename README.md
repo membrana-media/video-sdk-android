@@ -371,14 +371,30 @@ If the block is empty, a warning with the reason appears next to it:
 
 The SDK version in code is `MembranaVideoSdk.VERSION`.
 
+## Test publisher ID
+
+To check the integration without depending on live ads, load the block with the test `publisherId`:
+
+```
+eb3e1209-e6d9-4066-bb15-04ad7455ee1c
+```
+
+With it, the block plays a test ad and then a video, in any country. It earns no revenue.
+
+Use the test ID only in debug and test builds: a release with it shows only test ads and earns
+nothing. Choose the ID per build type — for example, with a `buildConfigField` — rather than editing
+the string before each release.
+
 ## How to check your integration
 
 1. Open the screen with the block. The log has the `load(publisherId=…)` line and no warnings.
-2. Scroll to the block: videos appear. An ad does not come every time the block is shown — that
+2. Scroll to the block. With the [test publisherId](#test-publisher-id), a test ad plays and then a
+   video. With your own `publisherId`, an ad does not come every time the block is shown — that
    depends on demand.
 3. In a region where the GDPR applies, the first launch shows your CMP's form; after the response
    the block starts without restarting the screen.
-4. Before the release, send us a test build — we will check the block on our side.
+4. Before the release, send us a test build with your own `publisherId` — we will check the block on
+   our side.
 
 ## Privacy and Data safety
 
