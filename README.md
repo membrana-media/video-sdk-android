@@ -1,6 +1,6 @@
 # Membrana Video SDK for Android
 
-Version 0.8.4.
+Version 0.8.5.
 
 Membrana Video SDK is a single block in your app's layout: video and video ads. You add a view and
 pass your publisher ID. Videos, ads, and settings come from Membrana and change without a release
@@ -32,13 +32,13 @@ Maven Central.
 Groovy:
 
 ```groovy
-implementation 'media.membrana:videosdk:0.8.4'
+implementation 'media.membrana:videosdk:0.8.5'
 ```
 
 Kotlin DSL:
 
 ```kotlin
-implementation("media.membrana:videosdk:0.8.4")
+implementation("media.membrana:videosdk:0.8.5")
 ```
 
 The SDK brings `kotlin-stdlib` 2.0 and `play-services-ads-identifier` with it. If your app already
@@ -349,7 +349,7 @@ adb logcat -s MembranaSDK
 When everything is fine, there is a single line:
 
 ```
-load(publisherId=…), sdk=0.8.4
+load(publisherId=…), sdk=0.8.5
 ```
 
 If the block is empty, a warning with the reason appears next to it:
